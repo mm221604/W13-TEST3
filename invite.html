@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>狗狗生日派對邀請函產生器 - 阿棠是條狗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="party-ribbon" aria-hidden="true"></div>
+    <div class="container">
+      <div class="back-bar">
+        <a href="index.html" class="back-home">🏠 回首頁</a>
+        <div class="shop-title-badge">💌 小工具 3｜產說明</div>
+      </div>
+      <h1 class="shop-name">🎈 狗狗生日派對邀請函產生器</h1>
+      <div class="intro-text">
+        <p>填好壽星資料與派對時間地點，一鍵產生超可愛的派對邀請文字，複製就能傳給狗友或發限動！</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <article class="card tool-card">
+        <div class="card-header">
+          <span>📝</span> 填寫壽星派對資訊
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="petName">壽星狗狗名字</label>
+              <input id="petName" class="form-control" type="text" value="阿棠" placeholder="例如：阿棠">
+            </div>
+            <div class="form-group">
+              <label for="petAge">幾歲生日</label>
+              <input id="petAge" class="form-control" type="number" min="1" max="30" value="3">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="partyDate">派對日期與時間</label>
+              <input id="partyDate" class="form-control" type="text" value="本週六 下午 2:00" placeholder="例如：12/12 下午 2:00">
+            </div>
+            <div class="form-group">
+              <label for="partyPlace">派對地點</label>
+              <input id="partyPlace" class="form-control" type="text" value="寵物友善草皮咖啡廳" placeholder="例如：大安森林公園草皮">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="partyNote">特別備註（選填）</label>
+            <input id="partyNote" class="form-control" type="text" value="現場有準備「阿棠是條狗」特製手工狗狗蛋糕一起分食喔！" placeholder="例如：歡迎帶玩具來交換">
+          </div>
+
+          <div>
+            <button id="generateBtn" type="button" class="btn-primary">🎉 產生派對邀請文字</button>
+          </div>
+
+          <div class="form-group">
+            <label for="inviteOutput">產生的邀請文字（可直接修改或複製）</label>
+            <textarea id="inviteOutput" class="invite-output" readonly></textarea>
+          </div>
+
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <button id="copyBtn" type="button" class="btn-secondary">📋 一鍵複製邀請文字</button>
+            <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 阿棠是條狗 寵物生日蛋糕與派對零食 · <a href="index.html" style="color: var(--primary-dark);">回首頁</a></p>
+  </footer>
+
+  <script>
+    const petNameEl = document.getElementById('petName');
+    const petAgeEl = document.getElementById('petAge');
+    const partyDateEl = document.getElementById('partyDate');
+    const partyPlaceEl = document.getElementById('partyPlace');
+    const partyNoteEl = document.getElementById('partyNote');
+    const outputEl = document.getElementById('inviteOutput');
+    const copyStatusEl = document.getElementById('copyStatus');
+
+    function generateInvite() {
+      const name = petNameEl.value.trim() || '毛寶貝';
+      const age = petAgeEl.value.trim() || '1';
+      const date = partyDateEl.value.trim() || '近期假日';
+      const place = partyPlaceEl.value.trim() || '溫暖的家';
+      const note = partyNoteEl.value.trim();
+
+      const lines = [
+        `🎂【${name} 的 ${age} 歲生日派對邀請函】🎉`,
+        '',
+        `哈囉各位狗友與把拔馬麻們！`,
+        `我們家可愛的「${name}」要滿 ${age} 歲啦 🐶💛`,
+        `誠摯邀請你們一起來熱鬧慶生、拍美照、交朋友！`,
+        '',
+        `🕒 派對時間：${date}`,
+        `📍 派對地點：${place}`
+      ];
+
+      if (note) {
+        lines.push(`🎁 派對亮點：${note}`);
+      }
+
+      lines.push('', `期待當天見到大家，一起祝 ${name} 生日快樂吧！🥳🎈`);
+
+      outputEl.value = lines.join('\n');
+      copyStatusEl.textContent = '';
+    }
+
+    async function copyInvite() {
+      const text = outputEl.value;
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatusEl.textContent = '✅ 已複製！可以貼到 LINE 或 IG 囉！';
+      } catch {
+        outputEl.select();
+        document.execCommand('copy');
+        copyStatusEl.textContent = '✅ 已複製！可以貼到 LINE 或 IG 囉！';
+      }
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', generateInvite);
+    document.getElementById('copyBtn').addEventListener('click', copyInvite);
+
+    generateInvite();
+  </script>
+</body>
+</html>

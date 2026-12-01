@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蛋糕食材安心查詢 - 阿棠是條狗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="party-ribbon" aria-hidden="true"></div>
+    <div class="container">
+      <div class="back-bar">
+        <a href="index.html" class="back-home">🏠 回首頁</a>
+        <div class="shop-title-badge">🔍 小工具 2｜查一查</div>
+      </div>
+      <h1 class="shop-name">🍓 蛋糕食材安心查詢</h1>
+      <div class="intro-text">
+        <p>點選一種「阿棠是條狗」常用的蛋糕食材，馬上查看它對毛孩的營養好處與食用小提醒！</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <article class="card tool-card">
+        <div class="card-header">
+          <span>🥗</span> 請選擇想查詢的食材
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="ingredientSelect">方式一：從下拉選單選擇</label>
+            <select id="ingredientSelect" class="form-control">
+              <option value="chicken">🍗 台灣新鮮雞胸肉</option>
+              <option value="sweetpotato">🍠 台農黃心地瓜</option>
+              <option value="yogurt">🥛 無糖希臘優格</option>
+              <option value="pumpkin">🎃 金黃南瓜泥</option>
+              <option value="blueberry">🫐 新鮮藍莓</option>
+              <option value="beef">🥩 低脂牛里肌</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>方式二：直接點選食材按鈕</label>
+            <div class="ingredient-chips" id="chipContainer">
+              <button type="button" class="chip-btn active" data-key="chicken">🍗 雞胸肉</button>
+              <button type="button" class="chip-btn" data-key="sweetpotato">🍠 黃心地瓜</button>
+              <button type="button" class="chip-btn" data-key="yogurt">🥛 無糖優格</button>
+              <button type="button" class="chip-btn" data-key="pumpkin">🎃 南瓜泥</button>
+              <button type="button" class="chip-btn" data-key="blueberry">🫐 新鮮藍莓</button>
+              <button type="button" class="chip-btn" data-key="beef">🥩 低脂牛肉</button>
+            </div>
+          </div>
+
+          <div id="lookupResult" class="result-box" aria-live="polite">
+            <!-- JS 動態顯示結果 -->
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 阿棠是條狗 寵物生日蛋糕與派對零食 · <a href="index.html" style="color: var(--primary-dark);">回首頁</a></p>
+  </footer>
+
+  <script>
+    const INGREDIENTS = {
+      chicken: {
+        title: '🍗 台灣新鮮雞胸肉',
+        badge: '高蛋白・低脂肪・好消化',
+        benefit: '提供優質動物性蛋白質，脂肪含量低，是狗狗蛋糕最經典、最不容易負擔的主食基底。',
+        suitable: '適合所有年齡層狗狗，特別推薦給需要控制體重或腸胃較溫和的毛孩。',
+        caution: '若家中毛孩確定對「禽類蛋白」過敏，訂購時可告知我們改換成低脂牛肉基底喔！'
+      },
+      sweetpotato: {
+        title: '🍠 台農黃心地瓜',
+        badge: '天然甜味・豐富膳食纖維',
+        benefit: '蒸熟後自帶天然香甜，不需額外加糖就能讓毛孩超愛，還能幫助腸胃蠕動。',
+        suitable: '適合愛吃甜香口感、平常容易便祕或挑食的狗狗。',
+        caution: '地瓜含有天然澱粉，有糖尿病或需嚴格控醣的毛孩建議酌量分次食用。'
+      },
+      yogurt: {
+        title: '🥛 無糖希臘優格',
+        badge: '益生菌・無糖無乳糖負擔',
+        benefit: '我們用來取代鮮奶油製作蛋糕抹面，口感綿密又富含益生菌，完全不含人用糖分與鮮奶油。',
+        suitable: '適合喜歡奶香味、想補充好菌的毛孩。',
+        caution: '對乳製品極度敏感的狗狗，訂購前可先在 LINE 告訴我們，改用全地瓜泥抹面！'
+      },
+      pumpkin: {
+        title: '🎃 金黃南瓜泥',
+        badge: '護眼・幫助消化・低熱量',
+        benefit: '富含 β-胡蘿蔔素與水溶性纖維，能幫蛋糕增添可愛的金黃色澤，也能保護腸胃。',
+        suitable: '適合老犬、幼犬及腸胃容易軟便的毛孩。',
+        caution: '建議一次適量享用，避免過多纖維讓毛孩肚子脹氣。'
+      },
+      blueberry: {
+        title: '🫐 新鮮藍莓',
+        badge: '花青素・抗氧化・天然點綴',
+        benefit: '天然抗氧化物花青素有助於維護眼睛與免疫力，顆粒小巧可愛，是蛋糕上最受歡迎的水果裝飾。',
+        suitable: '適合所有健康犬隻，尤其是熟齡毛孩。',
+        caution: '每顆蛋糕僅點綴適量幾顆，請放心讓毛孩享用。'
+      },
+      beef: {
+        title: '🥩 低脂牛里肌',
+        badge: '補鐵・濃郁肉香・元氣滿分',
+        benefit: '富含鐵質與維生素 B 群，肉香非常濃郁，對挑嘴狗狗具有無法抗拒的吸引力！',
+        suitable: '適合活動量大、需要補充體力，或對雞肉過敏的毛孩。',
+        caution: '牛肉口味需提前預訂製作，訂購時記得在 LINE 備註「換牛肉基底」喔。'
+      }
+    };
+
+    const selectEl = document.getElementById('ingredientSelect');
+    const resultBox = document.getElementById('lookupResult');
+    const chips = document.querySelectorAll('.chip-btn');
+
+    function showIngredient(key) {
+      const item = INGREDIENTS[key];
+      if (!item) return;
+
+      selectEl.value = key;
+      chips.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.key === key);
+      });
+
+      resultBox.innerHTML = `
+        <div class="result-title">${item.title}</div>
+        <p style="margin-bottom: 10px;"><span class="tag">${item.badge}</span></p>
+        <p><strong>✨ 營養好處：</strong>${item.benefit}</p>
+        <p style="margin-top: 6px;"><strong>🐶 適合對象：</strong>${item.suitable}</p>
+        <p style="margin-top: 6px;"><strong>💡 小提醒：</strong>${item.caution}</p>
+      `;
+    }
+
+    selectEl.addEventListener('change', (e) => showIngredient(e.target.value));
+    chips.forEach(btn => {
+      btn.addEventListener('click', () => showIngredient(btn.dataset.key));
+    });
+
+    showIngredient('chicken');
+  </script>
+</body>
+</html>

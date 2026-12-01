@@ -1,0 +1,595 @@
+:root {
+  --primary: #ff6b8b;
+  --primary-dark: #e84a70;
+  --secondary: #4ecdc4;
+  --secondary-dark: #31b0a7;
+  --accent-yellow: #ffd166;
+  --accent-purple: #a78bfa;
+  --bg: #fffdf8;
+  --card-bg: #ffffff;
+  --text-main: #2f3542;
+  --text-muted: #57606f;
+  --border: #ffe5ec;
+  --shadow: 0 10px 28px rgba(255, 107, 139, 0.12);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  line-height: 1.7;
+  padding-bottom: 60px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 頂部 Header：生日派對彩帶與彩紙氛圍 */
+header {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 24%, rgba(255, 209, 102, 0.35) 0 8px, transparent 9px),
+    radial-gradient(circle at 86% 20%, rgba(78, 205, 196, 0.3) 0 10px, transparent 11px),
+    radial-gradient(circle at 75% 75%, rgba(167, 139, 250, 0.25) 0 7px, transparent 8px),
+    radial-gradient(circle at 22% 82%, rgba(255, 107, 139, 0.25) 0 9px, transparent 10px),
+    linear-gradient(135deg, #fff4f7 0%, #fff9e6 55%, #eefcfb 100%);
+  padding: 48px 0 40px;
+  border-bottom: 3px dashed #ffb3c6;
+  margin-bottom: 40px;
+}
+
+.party-ribbon {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0 28px,
+    var(--accent-yellow) 28px 56px,
+    var(--secondary) 56px 84px,
+    var(--accent-purple) 84px 112px
+  );
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.shop-title-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--primary), #ff8fa3);
+  color: #fff;
+  font-size: 0.92rem;
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(255, 107, 139, 0.25);
+}
+
+h1.shop-name {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--primary-dark);
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+.intro-text {
+  font-size: 1.08rem;
+  color: var(--text-main);
+  margin-bottom: 22px;
+  max-width: 760px;
+}
+
+.intro-text p + p {
+  margin-top: 8px;
+}
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tag {
+  background-color: #fff;
+  border: 2px solid #ffe066;
+  color: var(--text-main);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.info-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.info-card .label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.info-card .value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.info-card .value a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+/* 主要區塊結構 */
+section {
+  margin-bottom: 48px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--text-main);
+  display: inline-block;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-yellow), var(--secondary));
+  border-radius: 999px;
+  margin: 8px auto 0;
+}
+
+/* 首頁小工具入口按鈕區 */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px 22px;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text-main);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tool-btn:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 14px 30px rgba(255, 107, 139, 0.2);
+}
+
+.tool-btn-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+}
+
+.tool-btn--lookup .tool-btn-badge {
+  background: var(--secondary-dark);
+}
+
+.tool-btn--invite .tool-btn-badge {
+  background: #8b5cf6;
+}
+
+.tool-btn-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.tool-btn-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* 卡片樣式 */
+.middle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(255, 107, 139, 0.18);
+}
+
+.card-header {
+  padding: 16px 22px;
+  background: linear-gradient(90deg, #fff5f8 0%, #fffbeb 100%);
+  border-bottom: 2px solid var(--border);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #fff;
+  flex: 1;
+}
+
+.card-body img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 14px;
+  background-color: #fff9fb;
+  border-radius: 12px;
+  border: 1px dashed #ffc2d1;
+}
+
+.menu-item-name {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.menu-item-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.menu-item-price {
+  font-weight: 900;
+  color: var(--primary-dark);
+  font-size: 1.08rem;
+  white-space: nowrap;
+  margin-left: 12px;
+}
+
+.caption-box {
+  background-color: #f3fcfb;
+  border: 1px dashed #9be7e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+/* 下方：派對零食與慶生小叮嚀 */
+.care-section .care-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border);
+  overflow: hidden;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.tips-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tip-pill {
+  background: #fffbeb;
+  border-left: 5px solid var(--accent-yellow);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+
+.tip-pill strong {
+  display: block;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+/* 子頁面：回首頁按鈕與工具表單 */
+.back-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid var(--primary);
+  color: var(--primary-dark);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(255, 107, 139, 0.14);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.back-home:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.tool-card {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-main);
+  background: #fffdf9;
+  transition: border-color 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #ff8fa3);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 107, 139, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 139, 0.35);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 2px solid var(--secondary);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--secondary-dark);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--secondary);
+  color: #ffffff;
+}
+
+.result-box {
+  background: linear-gradient(135deg, #fff5f8 0%, #fffbeb 100%);
+  border: 2px dashed #ffb3c6;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.result-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.result-price {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text-main);
+  margin: 8px 0;
+}
+
+.ingredient-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #ffe066;
+  background: #ffffff;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip-btn.active,
+.chip-btn:hover {
+  background: var(--accent-yellow);
+  border-color: #f4b400;
+}
+
+.invite-output {
+  width: 100%;
+  min-height: 170px;
+  padding: 14px;
+  border: 2px dashed #c4b5fd;
+  border-radius: 14px;
+  background: #faf5ff;
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  resize: vertical;
+}
+
+.copy-status {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--secondary-dark);
+  margin-left: 8px;
+}
+
+/* 頁尾 */
+footer {
+  text-align: center;
+  padding-top: 24px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 2px dashed var(--border);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* 行動裝置響應式調整 */
+@media (max-width: 768px) {
+  header {
+    padding: 38px 0 28px;
+  }
+
+  h1.shop-name {
+    font-size: 2rem;
+  }
+
+  .intro-text {
+    font-size: 1rem;
+  }
+
+  .tools-grid,
+  .middle-grid,
+  .care-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .section-title {
+    font-size: 1.45rem;
+  }
+}

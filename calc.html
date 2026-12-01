@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蛋糕尺寸與份量計算機 - 阿棠是條狗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="party-ribbon" aria-hidden="true"></div>
+    <div class="container">
+      <div class="back-bar">
+        <a href="index.html" class="back-home">🏠 回首頁</a>
+        <div class="shop-title-badge">🧮 小工具 1｜算一算</div>
+      </div>
+      <h1 class="shop-name">🎂 蛋糕尺寸與份量計算機</h1>
+      <div class="intro-text">
+        <p>輸入參加生日派對的狗狗數量與平均體重，幫你算出最剛好的蛋糕尺寸與預估預算！</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <article class="card tool-card">
+        <div class="card-header">
+          <span>🐾</span> 輸入派對毛孩資料
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dogCount">參加派對的狗狗數量（隻）</label>
+              <input id="dogCount" class="form-control" type="number" min="1" max="30" value="2">
+            </div>
+            <div class="form-group">
+              <label for="dogWeight">毛孩平均體重（公斤）</label>
+              <input id="dogWeight" class="form-control" type="number" min="1" max="60" step="0.5" value="8">
+            </div>
+          </div>
+
+          <div>
+            <button id="calcBtn" type="button" class="btn-primary">✨ 開始計算建議方案</button>
+          </div>
+
+          <div id="calcResult" class="result-box" aria-live="polite">
+            <!-- JS 動態顯示結果 -->
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 阿棠是條狗 寵物生日蛋糕與派對零食 · <a href="index.html" style="color: var(--primary-dark);">回首頁</a></p>
+  </footer>
+
+  <script>
+    function calculateCake() {
+      const countInput = document.getElementById('dogCount');
+      const weightInput = document.getElementById('dogWeight');
+      const resultBox = document.getElementById('calcResult');
+
+      const dogs = parseInt(countInput.value, 10);
+      const weight = parseFloat(weightInput.value);
+
+      if (isNaN(dogs) || dogs < 1 || isNaN(weight) || weight <= 0) {
+        resultBox.innerHTML = '<div class="result-title">⚠️ 請輸入正確的數字</div><p>狗狗數量至少為 1 隻，體重需大於 0 公斤喔！</p>';
+        return;
+      }
+
+      const totalWeight = dogs * weight;
+      let cakeName = '';
+      let cakePrice = 0;
+      let extraCupcakes = 0;
+      let tip = '';
+
+      if (dogs <= 2 && totalWeight <= 18) {
+        cakeName = '3 吋獨享慶生蛋糕';
+        cakePrice = 480;
+        tip = '份量剛剛好，壽星跟好朋友都能吃得開心又不會過量！';
+      } else if (dogs <= 5 && totalWeight <= 45) {
+        cakeName = '4 吋派對分享蛋糕';
+        cakePrice = 680;
+        tip = '適合小型派對聚會，切 4～6 塊大家一起分食剛剛好！';
+      } else {
+        cakeName = '4 吋派對分享蛋糕';
+        cakePrice = 680;
+        extraCupcakes = Math.ceil((dogs - 4) / 4);
+        tip = '派對超熱鬧！建議多加購迷你杯子蛋糕 4 入組（每組 $280），每隻毛孩都能分到完整一顆！';
+      }
+
+      const totalPrice = cakePrice + extraCupcakes * 280;
+      const cupcakeText = extraCupcakes > 0 ? ` ＋ 迷你杯子蛋糕 4 入組 × ${extraCupcakes} 盒` : '';
+
+      resultBox.innerHTML = `
+        <div class="result-title">🎉 推薦方案：${cakeName}${cupcakeText}</div>
+        <div class="result-price">預估預算：$${totalPrice} 元</div>
+        <p>派對共有 <strong>${dogs}</strong> 隻狗狗（總體重約 <strong>${totalWeight.toFixed(1)}</strong> 公斤）。${tip}</p>
+      `;
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', calculateCake);
+    calculateCake();
+  </script>
+</body>
+</html>
